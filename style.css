@@ -1,0 +1,319 @@
+/* style.css */
+
+/* Import font dari Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Mali:wght@400;700&display=swap');
+
+/* --- Gaya Dasar & Posisi Center --- */
+body {
+  font-family: 'Poppins', sans-serif;
+  background-color: #fce4ec; /* Pink pastel background */
+  color: #4a4a4a;
+  display: flex; /* Menggunakan Flexbox untuk posisi center */
+  justify-content: center; /* Memusatkan secara horizontal */
+  align-items: center; /* Memusatkan secara vertikal */
+  min-height: 100vh;
+  margin: 0;
+  overflow-x: hidden; /* Mencegah horizontal scroll di mobile */
+  position: relative; /* Untuk menampung elemen dekoratif absolut */
+}
+
+/* --- Animasi Saat Halaman Dimuat --- */
+body.loading {
+  animation: fade-in 1.5s forwards;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* --- Awan Bergerak di Latar Belakang --- */
+.moving-cloud {
+  position: absolute;
+  top: 30%; /* Ubah posisi awan */
+  left: -200px; /* Mulai dari luar layar kiri */
+  width: 200px;
+  height: 100px;
+  background: url('https://i.imgur.com/kS5Y281.png') no-repeat center center;
+  background-size: contain;
+  opacity: 0.3; /* Ubah opasitas awan */
+  animation: move-cloud 30s linear infinite; /* Perlambat animasi */
+  z-index: -2; /* Pastikan di belakang semuanya */
+}
+.moving-cloud:nth-child(2) {
+  top: 70%;
+  width: 150px;
+  height: 75px;
+  opacity: 0.4;
+  animation-delay: 10s;
+}
+
+@keyframes move-cloud {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(calc(100vw + 200px)); /* Bergerak melintasi seluruh lebar layar */
+  }
+}
+
+/* --- Efek Hujan Bintang --- */
+.star-effect {
+  position: absolute;
+  background-color: #fff;
+  border-radius: 50%;
+  opacity: 0.7;
+  animation: star-fall 10s linear infinite;
+}
+
+@keyframes star-fall {
+  0% { transform: translateY(-100px) scale(0.5); opacity: 0; }
+  20% { opacity: 0.7; }
+  80% { opacity: 0.7; }
+  100% { transform: translateY(100vh) scale(1); opacity: 0; }
+}
+
+/* Atur posisi dan ukuran bintang secara acak */
+.star-effect:nth-child(1) { width: 3px; height: 3px; top: 5%; left: 20%; animation-delay: 0s; }
+.star-effect:nth-child(2) { width: 2px; height: 2px; top: 15%; left: 40%; animation-delay: 2s; }
+.star-effect:nth-child(3) { width: 4px; height: 4px; top: 10%; left: 60%; animation-delay: 4s; }
+.star-effect:nth-child(4) { width: 3px; height: 3px; top: 25%; left: 80%; animation-delay: 6s; }
+.star-effect:nth-child(5) { width: 2px; height: 2px; top: 5%; left: 95%; animation-delay: 8s; }
+.star-effect:nth-child(6) { width: 4px; height: 4px; top: 30%; left: 5%; animation-delay: 1s; }
+.star-effect:nth-child(7) { width: 3px; height: 3px; top: 20%; left: 35%; animation-delay: 3s; }
+.star-effect:nth-child(8) { width: 2px; height: 2px; top: 10%; left: 75%; animation-delay: 5s; }
+.star-effect:nth-child(9) { width: 4px; height: 4px; top: 35%; left: 55%; animation-delay: 7s; }
+.star-effect:nth-child(10) { width: 3px; height: 3px; top: 15%; left: 15%; animation-delay: 9s; }
+
+/* --- Container Utama --- */
+.container {
+  background-color: #ffffff;
+  padding: 40px;
+  border-radius: 25px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  text-align: center;
+  max-width: 500px;
+  width: 90%; /* Lebar fleksibel untuk mobile */
+  border: 4px solid #f8bbd0; /* Border pink tebal */
+  position: relative;
+  overflow: hidden;
+  animation: pop-up 0.8s ease-out;
+}
+
+@keyframes pop-up {
+  from {
+    transform: scale(0.8);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* --- Bagian Header --- */
+.header {
+  margin-bottom: 25px;
+}
+
+.header h1 {
+  font-family: 'Mali', cursive;
+  font-size: 2.5em;
+  color: #d81b60; /* Merah muda cerah */
+  text-shadow: 2px 2px #ffc1e3;
+  position: relative;
+}
+
+/* Mengatur posisi emoji di samping judul */
+.header h1::before {
+  content: '✨';
+  position: absolute;
+  left: -25px;
+  top: -5px;
+  animation: spin 2s infinite linear;
+}
+
+.header h1::after {
+  content: '🎀';
+  position: absolute;
+  right: -25px;
+  top: -5px;
+  animation: bounce 1s infinite alternate;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes bounce {
+  from { transform: translateY(0); }
+  to { transform: translateY(-10px); }
+}
+
+/* --- Bagian Jadwal --- */
+.schedule-container {
+  text-align: left;
+}
+
+.schedule-container h2 {
+  font-family: 'Mali', cursive;
+  color: #ff80ab; /* Pink */
+  font-size: 1.8em;
+  margin-bottom: 10px;
+  border-bottom: 2px dashed #f48fb1;
+  padding-bottom: 5px;
+  position: relative;
+}
+
+.schedule-container h2::after {
+  content: '💕';
+  position: left;
+  bottom: -10px;
+  left: 0;
+}
+
+.schedule-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.schedule-list li {
+  background-color: #fff0f5; /* Light pink background */
+  margin-bottom: 10px;
+  padding: 12px 15px;
+  border-radius: 15px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+  transition: transform 0.2s ease-in-out;
+  position: relative;
+}
+
+.schedule-list li::after {
+  content: '◦';
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #ffc1e3;
+  font-size: 1.2em;
+}
+
+.schedule-list li:hover {
+  transform: scale(1.03);
+}
+
+.schedule-list li::before {
+  content: '🌸';
+  margin-right: 10px;
+}
+
+/* --- Bagian Dress Code --- */
+.dress-code-container {
+  margin-top: 30px;
+}
+
+.dress-code-container h3 {
+  font-family: 'Mali', cursive;
+  color: #880e4f; /* Dark pink */
+  font-size: 1.5em;
+  position: relative;
+}
+
+.dress-code-container p {
+  background-color: #f8bbd0;
+  color: #4a4a4a;
+  padding: 10px 15px;
+  border-radius: 15px;
+  display: inline-block;
+  font-weight: 600;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* --- Container untuk karakter anime dan logo --- */
+.anime-character-container {
+  display: flex;
+  justify-content: space-between; /* Mengatur jarak yang merata di antara elemen */
+  align-items: center; /* Menyusun elemen di tengah secara vertikal */
+  margin-top: 20px;
+}
+
+.anime-character-card {
+  position: relative;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+  animation: floating 3s infinite alternate ease-in-out;
+  background-image: url('https://i.imgur.com/kS5Y281.png');
+  background-size: cover;
+  background-position: center;
+}
+
+.anime-character-card img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  padding: 5px;
+  box-sizing: border-box;
+  background-color: #ffffff;
+}
+
+/* --- Gaya untuk emoji di tengah --- */
+.center-emoji {
+  font-size: 4em; /* Ukuran emoji yang lebih besar */
+  animation: pulse 2s infinite alternate ease-in-out;
+}
+
+@keyframes pulse {
+  from { transform: scale(1); }
+  to { transform: scale(1.1); }
+}
+
+@keyframes floating {
+  from { transform: translateY(0); }
+  to { transform: translateY(-10px); }
+}
+
+/* --- Media Query untuk Responsif --- */
+@media (max-width: 600px) {
+  .container {
+    padding: 20px;
+  }
+  .header h1 {
+    font-size: 1.8em; /* Ukuran judul sedikit lebih kecil agar rapi */
+  }
+  /* Mengatur ulang posisi emoji agar tetap terlihat di mobile */
+  .header h1::before {
+    display: inline;
+    left: -15px;
+    font-size: 0.8em;
+  }
+  .header h1::after {
+    display: inline;
+    right: -15px;
+    font-size: 0.8em;
+  }
+  .anime-character-container {
+    flex-direction: row; /* Mengubah tata letak karakter menjadi horizontal */
+    justify-content: space-between; /* Menjaga jarak antar elemen */
+  }
+  .anime-character-card {
+    margin-bottom: 0;
+    width: 90px;
+    height: 90px;
+  }
+  .anime-character-card img {
+    padding: 5px;
+  }
+  .center-emoji {
+    font-size: 2.5em; /* Sesuaikan ukuran emoji di mobile */
+  }
+}
